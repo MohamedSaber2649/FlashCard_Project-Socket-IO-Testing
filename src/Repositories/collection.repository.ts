@@ -3,11 +3,12 @@ import { db } from "../db/index.ts";
 import { collections, flashCards } from "../db/schema.ts";
 export class CollectionRepository {
     async findAllByUserId(userId: number) {
-        return await db.select(
+        const AllCollection = await db.select(
             {
                 id: collections.id,
                 title: collections.title,
                 createdAt: collections.created_at,
+                user_id: collections.user_id,
                 cardCount: count(flashCards.id)
             }
         )
@@ -16,6 +17,10 @@ export class CollectionRepository {
             .where(eq(collections.user_id, userId))
             .groupBy(collections.id)
             .orderBy(desc(collections.created_at))
+        if (!AllCollection) {
+            throw new Error("Failed to get collections")
+        }
+        return AllCollection
     }
     async findCollectionById(collectionId: number, userId: number) {
         const [collection] = await db

@@ -20,17 +20,6 @@ export function mapperCollectionToDTO(collection: collectionType): CollectionDto
     }
 }
 
-//   id: number;
-//   collectionId: number;
-//   frontText: string;
-//   frontImageUrl: string | null;
-//   backText: string;
-//   backImageUrl: string | null;
-//   createdAt: string;
-//   updatedAt: string;
-
-
-
 type flashCardType = typeof flashCards.$inferSelect
 export function mapperFlashCardToDTO(flashCard: flashCardType): FlashcardDto {
     return {

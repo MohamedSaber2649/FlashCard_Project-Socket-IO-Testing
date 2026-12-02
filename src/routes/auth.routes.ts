@@ -6,6 +6,7 @@ import { mapperUserToDTO } from "../lib/mappers.ts";
 import { LoginService } from "../controller/login.controller.ts";
 import { UserRebository } from "../Repositories/user.repository.ts";
 import { ApplicationError } from "../lib/errors.ts";
+import { Env } from "../lib/env.ts";
 import checkAuth from "../middleware/checkAuth.ts";
 const registerService = new RegisterService();
 const loginService = new LoginService();
@@ -20,6 +21,7 @@ authRoute.post("/register", checkSchema(authSchemaRegister), async (req, res) =>
     res.cookie("flashcards_token", token, {
         httpOnly: true,
         sameSite: "lax",
+        secure: Env.NODE_ENV === "production",
         maxAge: 7 * 24 * 60 * 60 * 1000
     }).status(201).json({ user: mapperUserToDTO(user) })
 })
@@ -32,6 +34,7 @@ authRoute.post("/login", checkSchema(authSchemaLogin), async (req, res) => {
     res.cookie("flashcards_token", token, {
         httpOnly: true,
         sameSite: "lax",
+        secure: Env.NODE_ENV === "production",
         maxAge: 7 * 24 * 60 * 60 * 1000
     }).status(200).json({ user: mapperUserToDTO(user) })
 })

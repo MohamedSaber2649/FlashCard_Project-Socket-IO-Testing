@@ -11,7 +11,7 @@ export class CollectionController {
         const userId = req.user.userId
         // get the collections from database
         const collections = await this.collectionRepository.findAllByUserId(userId);
-        return res.status(200).json({ collections })
+        return res.status(200).json({ collections: collections.map((collection) => mapperCollectionToDTO({ ...collection, created_at: collection.createdAt })) })
     }
     findCollection: RequestHandler = async (req, res) => {
         // get the collectionId from params
